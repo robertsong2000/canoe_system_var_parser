@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统变量XML解析器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CANoe系统变量XML解析器</h1>
+            <p>上传.vsysvar文件，自动解析为可视化格式</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <svg class="upload-icon" viewBox="0 0 24 24">
+                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M13,13V7H11V13H8L12,17L16,13H13Z"/>
+                </svg>
+                <p>点击或拖拽上传XML文件</p>
+                <input type="file" id="fileInput" accept=".xml,.vsysvar" hidden>
+            </div>
+            <button id="clearBtn" class="btn-clear" style="display: none;">清空结果</button>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="summary">
+                <h3>解析摘要</h3>
+                <div id="summaryInfo"></div>
+            </div>
+            
+            <div class="view-toggle">
+                <button class="toggle-btn active" data-view="grid">网格视图</button>
+                <button class="toggle-btn" data-view="tree">树形视图</button>
+            </div>
+            
+            <div class="namespace-tabs" id="namespaceTabs"></div>
+            
+            <div class="variables-container" id="variablesContainer">
+                <div class="variables-grid" id="variablesGrid"></div>
+            </div>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;">
+            <svg viewBox="0 0 24 24">
+                <path d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+            </svg>
+            <span id="errorText"></span>
+        </div>
+    </div>
+
+    <script src="parser.js"></script>
+</body>
+</html>
